@@ -1,0 +1,108 @@
+<!-- 先结束 wrap：让 modal 不被 wrap 影响 -->
+<view class="wrap">
+	<view class="topbar">
+		<text class="t-title">WOD TIMER</text>
+		<text class="t-sub">Interval setup</text>
+	</view>
+
+	<!-- Rounds -->
+	<view class="card section">
+		<text class="t-label sectionTitle">Rounds</text>
+		<view class="sectionBody">
+			<view class="stepper">
+				<view class="stepbtn" bindtap="decRounds">–</view>
+				<text class="t-num">{{form.rounds}}</text>
+				<view class="stepbtn" bindtap="incRounds">+</view>
+			</view>
+		</view>
+		<text wx:if="{{errors.rounds}}" class="err">{{errors.rounds}}</text>
+	</view>
+
+	<!-- WORK -->
+	<view class="card tile tile-work" bindtap="openPicker" data-field="work">
+		<view class="tileTop">
+			<text class="t-label">WORK</text>
+			<text class="t-hint">Tap to edit</text>
+		</view>
+		<text class="t-time">{{workText}}</text>
+		<text wx:if="{{errors.work}}" class="err">{{errors.work}}</text>
+	</view>
+
+	<!-- REST -->
+	<view class="card tile tile-rest" bindtap="openPicker" data-field="rest">
+		<view class="tileTop">
+			<text class="t-label">REST</text>
+			<text class="t-hint">Tap to edit</text>
+		</view>
+		<text class="t-time">{{restText}}</text>
+		<text wx:if="{{errors.rest}}" class="err">{{errors.rest}}</text>
+	</view>
+
+	<!-- Skip -->
+	<view class="card section">
+		<checkbox-group bindchange="toggleSkipRest">
+			<label class="checkline">
+				<checkbox value="skip" checked="{{form.skipLastRest}}" />
+				<text class="checkText">Skip last rest</text>
+			</label>
+		</checkbox-group>
+	</view>
+
+	<!-- Total -->
+	<view class="card section total">
+		<text class="t-label sectionTitle">Total workout time</text>
+		<view class="totalBody">
+			<text class="t-num totalValue">{{totalText}}</text>
+		</view>
+	</view>
+
+	<!-- Start -->
+	<view class="footer">
+		<button class="primary" bindtap="startWorkout">START</button>
+	</view>
+</view>
+
+<!-- ✅ Modal：原生 picker-view，不自定义高亮/冒号/行样式 -->
+<view
+ wx:if="{{pickerVisible}}"
+ class="mask"
+ bindtap="closePicker"
+ catchtouchmove="true"
+/>
+
+<view wx:if="{{pickerVisible}}" class="sheet" catchtouchmove="true">
+	<view class="sheetHeader">
+		<text class="sheetBtn left" bindtap="closePicker">Cancel</text>
+		<view class="sheetMeta">
+			<text class="sheetTitle">{{pickerField === 'work' ? 'WORK TIME' : 'REST TIME'}}</text>
+			<text class="sheetValue {{pickerField === 'rest' ? 'sheetValue-rest' : 'sheetValue-work'}}">{{pickerPreviewText}}</text>
+		</view>
+		<text class="sheetBtn ok right" bindtap="confirmPicker">OK</text>
+	</view>
+
+	<view class="pickerNativeWrap">
+		<view class="pickerWheel">
+			<view class="pickerColon">:</view>
+			<picker-view
+			 class="pickerNative"
+			 value="{{pickerValue}}"
+			 bindchange="onPickerChange"
+			 indicator-style="{{pickerField === 'rest' ? 'height: 92rpx; background: rgba(120, 190, 255, 0.10); border-top: 1rpx solid rgba(120, 190, 255, 0.50); border-bottom: 1rpx solid rgba(120, 190, 255, 0.50);' : 'height: 92rpx; background: rgba(166, 255, 0, 0.08); border-top: 1rpx solid rgba(166, 255, 0, 0.45); border-bottom: 1rpx solid rgba(166, 255, 0, 0.45);'}}"
+			 mask-style="background: transparent;"
+			 immediate-change="{{true}}"
+			 skip-hidden-item-layout="{{true}}"
+			>
+				<picker-view-column>
+					<view wx:for="{{minutes}}" wx:key="value" class="pvNativeItem">{{item.label}}</view>
+				</picker-view-column>
+				<picker-view-column>
+					<view wx:for="{{seconds}}" wx:key="value" class="pvNativeItem">{{item.label}}</view>
+				</picker-view-column>
+			</picker-view>
+		</view>
+		<view class="pickerUnits">
+			<text class="unit">MIN</text>
+			<text class="unit">SEC</text>
+		</view>
+	</view>
+</view>

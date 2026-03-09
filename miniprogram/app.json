@@ -1,0 +1,8 @@
+{
+	"pages": ["pages/setup/index", "pages/timer/index", "pages/summary/index"],
+	"window": {
+		"navigationBarTitleText": "WOD Timer",
+		"navigationStyle": "default",
+		"backgroundTextStyle": "light"
+	}
+}

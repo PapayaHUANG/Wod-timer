@@ -1,0 +1,114 @@
+/* ===== layout ===== */
+.wrap {
+	padding: 28rpx 24rpx;
+}
+
+.card {
+	background: rgba(255, 255, 255, 0.06);
+	border: 1rpx solid rgba(255, 255, 255, 0.1);
+	border-radius: 28rpx;
+	box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.25);
+}
+
+/* hero */
+.hero {
+	padding: 34rpx 24rpx;
+}
+
+.heroTop {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 18rpx;
+}
+
+.badge {
+	color: rgba(166, 255, 0, 0.9); /* 保留绿色强调 */
+}
+
+/* minis */
+.minirow {
+	margin-top: 26rpx;
+	display: flex;
+	gap: 20rpx;
+}
+.mini {
+	flex: 1;
+	padding: 24rpx 18rpx;
+	border-radius: 20rpx;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1rpx solid rgba(255, 255, 255, 0.1);
+	display: flex;
+	flex-direction: column;
+	gap: 14rpx;
+}
+.miniNum {
+	/* 拉开标题和数字的视觉距离 */
+	margin-top: 0;
+	line-height: 1.1;
+}
+
+/* controls */
+.controls {
+	margin-top: 18rpx;
+	padding: 18rpx;
+	display: flex;
+	gap: 18rpx;
+}
+
+.primary {
+	flex: 1;
+	height: 96rpx;
+	border-radius: 999rpx;
+	background: #a6ff00;
+	color: #071222;
+	font-weight: 900;
+	letter-spacing: 4rpx;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.btn {
+	flex: 1;
+	height: 96rpx;
+	border-radius: 999rpx;
+	background: rgba(255, 255, 255, 0.08);
+	border: 2rpx solid rgba(255, 255, 255, 0.14);
+	color: rgba(255, 255, 255, 0.92);
+	font-weight: 800;
+	letter-spacing: 4rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+button::after {
+	border: none;
+}
+
+/* ===== Summary: remove card borders ===== */
+
+/* 顶部数据显示区域：无边框、无背景 */
+.hero {
+	background: transparent;
+	border: none;
+	box-shadow: none;
+}
+
+/* 按钮区域：无边框、无背景 */
+.controls {
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	padding: 0; /* 按钮本身已经有高度，不需要 card padding */
+}
+
+.note {
+	margin-top: 14rpx;
+	font-size: 24rpx;
+	font-weight: 800;
+	letter-spacing: 4rpx;
+	color: rgba(255, 255, 255, 0.6);
+}

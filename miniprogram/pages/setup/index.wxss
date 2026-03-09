@@ -1,0 +1,321 @@
+/* =========================
+   Setup Page (FULL)
+   ========================= */
+
+.wrap {
+	padding: 40rpx 28rpx 220rpx;
+}
+
+.topbar {
+	margin-bottom: 22rpx;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 18rpx;
+}
+
+/* 卡片通用 */
+.card {
+	background: rgba(255, 255, 255, 0.06);
+	border: 1rpx solid rgba(255, 255, 255, 0.1);
+	border-radius: 28rpx;
+	box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.25);
+}
+
+.section {
+	padding: 26rpx;
+	margin-top: 18rpx;
+}
+
+.sectionTitle {
+	display: block;
+}
+
+.sectionBody {
+	margin-top: 18rpx;
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* stepper */
+.stepper {
+	display: flex;
+	align-items: center;
+	gap: 18rpx;
+}
+
+.stepbtn {
+	width: 112rpx;
+	height: 84rpx;
+	border-radius: 22rpx;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1rpx solid rgba(255, 255, 255, 0.14);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 44rpx;
+	font-weight: 900;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+/* WORK/REST tile */
+.tile {
+	margin-top: 18rpx;
+	padding: 26rpx;
+}
+
+.tileTop {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+/* ✅ WORK / REST 边框加粗更明显 */
+.tile-work {
+	border: 5rpx solid rgba(166, 255, 0, 0.52);
+}
+
+.tile-rest {
+	border: 5rpx solid rgba(120, 190, 255, 0.5);
+}
+
+/* checkbox line */
+.checkline {
+	display: flex;
+	align-items: center;
+	gap: 14rpx;
+}
+
+.checkText {
+	font-size: 32rpx;
+	font-weight: 800;
+	color: rgba(255, 255, 255, 0.92);
+}
+
+/* total row */
+.total {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.totalBody {
+	margin-top: 18rpx;
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.totalValue {
+	text-align: right;
+}
+
+.err {
+	display: block;
+	margin-top: 12rpx;
+	font-size: 24rpx;
+	color: #ff8b8b;
+}
+
+/* =========================
+   底部固定 START
+   ========================= */
+.footer {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 18rpx 28rpx calc(24rpx + env(safe-area-inset-bottom));
+	background: rgba(7, 18, 34, 0.92);
+	z-index: 999;
+	border-top: 1rpx solid rgba(255, 255, 255, 0.08);
+}
+
+/* ✅ 让 button 内文字上下居中：用 flex + 去掉默认 padding */
+.primary {
+	width: 100%;
+	height: 112rpx;
+	padding: 0;
+	border-radius: 999rpx;
+	background: #a6ff00;
+	color: #071222;
+	font-size: 32rpx;
+	font-weight: 900;
+	letter-spacing: 10rpx;
+	border: none;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1; /* 避免 line-height 干扰 */
+}
+
+button::after {
+	border: none;
+}
+
+/* =========================
+   Picker Modal (Native)
+   ========================= */
+
+.mask {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100vw;
+	height: 100vh;
+	background: rgba(0, 0, 0, 0.78);
+	z-index: 5000;
+}
+
+.sheet {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 5001;
+
+	background: #071222;
+	border-top-left-radius: 28rpx;
+	border-top-right-radius: 28rpx;
+	overflow: hidden;
+
+	border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+	padding-bottom: calc(18rpx + env(safe-area-inset-bottom));
+}
+
+.sheetBtn {
+	padding: 14rpx 18rpx;
+	border-radius: 18rpx;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1rpx solid rgba(255, 255, 255, 0.12);
+	font-size: 26rpx;
+	font-weight: 800;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.sheetBtn.ok {
+	background: rgba(166, 255, 0, 0.14);
+	border-color: rgba(166, 255, 0, 0.28);
+	color: #a6ff00;
+}
+
+/* header 变成左右两端按钮，且不显示标题 */
+.sheetHeader {
+	padding: 20rpx 18rpx 10rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.sheetMeta {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6rpx;
+}
+
+.sheetTitle {
+	font-size: 24rpx;
+	font-weight: 900;
+	letter-spacing: 6rpx;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.sheetValue {
+	font-size: 48rpx;
+	font-weight: 900;
+	letter-spacing: 2rpx;
+	line-height: 1;
+}
+
+.sheetValue-work {
+	color: #a6ff00;
+}
+
+.sheetValue-rest {
+	color: #78beff;
+}
+
+/* 左上/右上按钮位置 */
+.sheetBtn.left {
+	align-self: flex-start;
+}
+
+.sheetBtn.right {
+	align-self: flex-start;
+}
+
+/* 原生 picker 容器 */
+.pickerNativeWrap {
+	position: relative;
+	margin: 6rpx 14rpx 6rpx;
+	padding: 14rpx 14rpx 18rpx;
+	border-radius: 24rpx;
+	border: 1rpx solid rgba(255, 255, 255, 0.08);
+	background: rgba(255, 255, 255, 0.02);
+	overflow: hidden;
+}
+
+.pickerWheel {
+	position: relative;
+	height: 520rpx;
+}
+
+/* 只设置高度，让原生 picker 有足够空间 */
+.pickerNative {
+	height: 520rpx;
+}
+
+.pickerColon {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	height: 92rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 48rpx;
+	font-weight: 900;
+	line-height: 1;
+	color: rgba(255, 255, 255, 0.4);
+	pointer-events: none;
+	z-index: 3;
+}
+
+/* ✅ 关键：让每一行的内容“占满列宽并居中”，并且行高与 indicator 对齐 */
+.pvNativeItem {
+	width: 100%;
+	text-align: center;
+	height: 92rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 46rpx;
+	font-weight: 900;
+	color: rgba(255, 255, 255, 0.94);
+	letter-spacing: 0rpx;
+}
+
+/* ✅ 进一步对齐：让 column 的 children 水平居中（部分安卓有默认 padding） */
+picker-view-column {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.pickerUnits {
+	margin-top: 8rpx;
+	display: flex;
+	justify-content: space-around;
+}
+
+.unit {
+	font-size: 20rpx;
+	font-weight: 900;
+	letter-spacing: 6rpx;
+	color: rgba(255, 255, 255, 0.45);
+}

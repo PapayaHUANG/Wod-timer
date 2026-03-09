@@ -1,0 +1,34 @@
+<view class="wrap">
+	<view class="card hero">
+		<!-- 顶部：左 WELL DONE 🎉，右总时长 -->
+		<view class="heroTop">
+			<text class="t-title badge">WELL DONE 🎉</text>
+			<text class="t-time clock">{{totalTime}}</text>
+		</view>
+		<view class="minirow">
+
+			<view class="mini">
+				<text class="t-hint">ROUNDS</text>
+				<text class="t-num miniNum">{{rounds}}</text>
+			</view>
+			<view class="mini">
+				<text class="t-hint">WORK</text>
+				<text class="t-num miniNum">{{workTime}}</text>
+			</view>
+			<view class="mini">
+				<text class="t-hint">REST</text>
+				<text class="t-num miniNum">{{restTime}}</text>
+			</view>
+
+		</view>
+
+		<text wx:if="{{skipLastRest}}" class="note">
+  SKIP LAST REST: ON
+</text>
+	</view>
+
+	<view class="card controls">
+		<button class="primary" bindtap="repeat">REPEAT</button>
+		<button class="btn" bindtap="back">BACK</button>
+	</view>
+</view>

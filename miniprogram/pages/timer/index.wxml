@@ -1,0 +1,48 @@
+<view class="page">
+	<!-- Header：居中放大 -->
+
+	<view class="header">
+		<text class="phase {{status === 'work' ? 'phase-work' : (status === 'rest' ? 'phase-rest' : 'phase-default')}}">
+			{{inCountdown ? 'GET READY' : (status === 'work' ? 'WORK' : (status === 'rest' ? 'REST' : 'DONE'))}}
+		</text>
+		<view class="roundBadge">
+			<text class="roundLabel">ROUND</text>
+			<text class="roundValue">{{round}} / {{totalRounds}}</text>
+		</view>
+	</view>
+
+	<view class="center">
+		<view class="ringWrap" style="width: {{canvasRpx}}rpx; height: {{canvasRpx}}rpx;">
+			<view class="ringCanvasClip">
+				<!-- pie -->
+				<canvas
+				 wx:if="{{status === 'work' || status === 'rest'}}"
+				 canvas-id="progressCanvas"
+				 class="progressCanvas"
+				 style="width: 100%; height: 100%;"
+				 width="{{canvasPx}}"
+				 height="{{canvasPx}}"
+				/>
+			</view>
+		</view>
+	</view>
+
+	<!-- Main Buttons -->
+	<view class="actions">
+		<button class="btn ghost" wx:if="{{status !== 'finished'}}" bindtap="{{paused ? 'resume' : 'pause'}}">
+			{{paused ? 'RESUME' : 'PAUSE'}}
+		</button>
+		<button class="btn ghost" bindtap="stop">STOP</button>
+	</view>
+
+	<!-- 3-2-1 overlay -->
+	<view wx:if="{{countdownVisible}}" class="countdownMask">
+		<view class="countdownCard">
+			<text class="countdownTitle">GET READY</text>
+
+			<view class="countdownNum">{{countdownNum}}</view>
+
+		</view>
+
+	</view>
+</view>

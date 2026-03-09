@@ -1,0 +1,190 @@
+.page {
+	min-height: 100vh;
+	background: #071222;
+	padding: 40rpx 28rpx 60rpx;
+	box-sizing: border-box;
+}
+
+/* Header：居中放大 */
+.header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin-top: 8rpx;
+	gap: 16rpx;
+}
+
+.phase {
+	font-size: 44rpx;
+	font-weight: 900;
+	letter-spacing: 14rpx;
+	text-align: center;
+}
+
+.phase-default {
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.phase-work {
+	color: #a6ff00;
+	text-shadow: 0 0 20rpx rgba(166, 255, 0, 0.28);
+}
+
+.phase-rest {
+	color: #78beff;
+	text-shadow: 0 0 20rpx rgba(120, 190, 255, 0.28);
+}
+
+.roundBadge {
+	min-width: 360rpx;
+	padding: 14rpx 24rpx 12rpx;
+	border-radius: 22rpx;
+	border: 1rpx solid rgba(255, 255, 255, 0.16);
+	background: rgba(255, 255, 255, 0.08);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8rpx;
+}
+
+.roundLabel {
+	font-size: 22rpx;
+	font-weight: 900;
+	letter-spacing: 6rpx;
+	color: rgba(255, 255, 255, 0.68);
+}
+
+.roundValue {
+	font-size: 44rpx;
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: 1rpx;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+/* Center */
+.center {
+	margin-top: 54rpx;
+	height: 700rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* 固定舞台：ringWrap */
+.ringWrap {
+	position: relative;
+	width: 520rpx;
+	height: 520rpx;
+}
+
+/* 仅裁剪 canvas，不裁剪文字 */
+.ringCanvasClip {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: 9999rpx;
+}
+
+/* canvas 铺满 */
+.progressCanvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+}
+
+/* actions */
+.actions {
+	margin-top: 30rpx;
+	display: flex;
+	gap: 22rpx;
+}
+
+.btn {
+	flex: 1;
+	height: 112rpx;
+	border-radius: 999rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	font-size: 32rpx;
+	font-weight: 900;
+	letter-spacing: 8rpx;
+
+	text-align: center;
+}
+
+.ghost {
+	background: rgba(255, 255, 255, 0.08);
+	border: 2rpx solid rgba(255, 255, 255, 0.14);
+	color: rgba(255, 255, 255, 0.92);
+	box-shadow: 0 10rpx 26rpx rgba(0, 0, 0, 0.25);
+}
+
+button::after {
+	border: none;
+}
+
+/* countdown overlay */
+.countdownMask {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.88);
+	z-index: 99999;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.countdownCard {
+	width: 560rpx;
+	min-height: 460rpx;
+	padding: 34rpx 20rpx 30rpx;
+	box-sizing: border-box;
+	border-radius: 32rpx;
+	background: #071222;
+	border: 1rpx solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 24rpx 70rpx rgba(0, 0, 0, 0.65);
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	overflow: visible;
+}
+
+.countdownTitle {
+	font-size: 28rpx;
+	font-weight: 900;
+	letter-spacing: 10rpx;
+	color: rgba(255, 255, 255, 0.92);
+	margin-bottom: 18rpx;
+	text-align: center;
+}
+
+.countdownNum {
+	margin-top: 8rpx;
+	font-size: 196rpx;
+	font-weight: 900;
+	color: rgba(255, 255, 255, 0.95);
+	letter-spacing: 0rpx;
+	line-height: 1.08;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 260rpx;
+	min-height: 232rpx;
+	padding: 4rpx 0;
+	text-align: center;
+	text-shadow: 0 0 30rpx rgba(166, 255, 0, 0.18);
+}
+
+/* 倒计时期间隐藏底层内容 */
+.content.isHidden {
+	visibility: hidden;
+}
