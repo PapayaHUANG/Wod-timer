@@ -37,11 +37,26 @@ It supports configurable rounds, work/rest duration, an optional "skip last rest
 - [WeChat DevTools](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
 - A valid WeChat Mini Program AppID (or test account in DevTools)
 
+### Configure AppID
+
+1. Create env file:
+
+```bash
+cp miniprogram/.env.example miniprogram/.env
+```
+
+2. Fill `WECHAT_APP_ID` in `miniprogram/.env`.
+3. Sync to local `project.config.json`:
+
+```bash
+node scripts/sync-appid.js
+```
+
 ### Run Locally
 
 1. Open WeChat DevTools.
 2. Import this project folder.
-3. Use `project.config.json` settings (or update AppID if needed).
+3. Keep `project.config.json` synced from `.env` via `node scripts/sync-appid.js` before opening in DevTools.
 4. Build/preview in DevTools.
 5. The app starts from `pages/setup/index`.
 

@@ -40,11 +40,6 @@ function main() {
     process.exit(1)
   }
 
-  if (!fs.existsSync(projectConfigPath)) {
-    console.error(`Missing project config: ${projectConfigPath}`)
-    process.exit(1)
-  }
-
   const envContent = fs.readFileSync(envPath, 'utf8')
   const env = parseEnv(envContent)
   const appId = env.WECHAT_APP_ID
@@ -54,9 +49,13 @@ function main() {
     process.exit(1)
   }
 
+  if (!fs.existsSync(projectConfigPath)) {
+    console.error(`Missing project config: ${projectConfigPath}`)
+    process.exit(1)
+  }
+
   const projectConfigContent = fs.readFileSync(projectConfigPath, 'utf8')
   let projectConfig
-
   try {
     projectConfig = JSON.parse(projectConfigContent)
   } catch (error) {
@@ -65,7 +64,7 @@ function main() {
   }
 
   if (projectConfig.appid === appId) {
-    console.log(`No change needed. appid is already ${appId}`)
+    console.log(`No change needed. project.config.json appid is already ${appId}`)
     return
   }
 
