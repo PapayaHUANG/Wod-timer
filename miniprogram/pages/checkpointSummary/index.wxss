@@ -1,0 +1,146 @@
+.wrap {
+	padding: 28rpx 24rpx 40rpx;
+}
+
+.heroTop {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 18rpx;
+}
+
+.badge {
+	color: rgba(120, 190, 255, 0.92);
+}
+
+.minirow {
+	margin-top: 24rpx;
+	display: flex;
+	gap: 18rpx;
+}
+
+.mini {
+	flex: 1;
+	padding: 18rpx 14rpx;
+	border-radius: 20rpx;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1rpx solid rgba(255, 255, 255, 0.1);
+	display: flex;
+	flex-direction: column;
+	gap: 10rpx;
+}
+
+.miniNum {
+	font-size: 42rpx;
+	line-height: 1.1;
+}
+
+.note {
+	display: block;
+	margin-top: 14rpx;
+	font-size: 24rpx;
+	font-weight: 800;
+	letter-spacing: 3rpx;
+	color: rgba(255, 255, 255, 0.64);
+}
+
+.list {
+	margin-top: 20rpx;
+	padding: 18rpx;
+	border-radius: 24rpx;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.listHead,
+.row {
+	display: flex;
+	align-items: center;
+}
+
+.listHead {
+	padding: 8rpx 4rpx 12rpx;
+	border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.h {
+	flex: 1;
+	font-size: 22rpx;
+	font-weight: 800;
+	letter-spacing: 4rpx;
+	color: rgba(255, 255, 255, 0.62);
+}
+
+.row {
+	padding: 14rpx 4rpx;
+	border-bottom: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.row:last-child {
+	border-bottom: none;
+}
+
+.rank,
+.tm {
+	flex: 1;
+}
+
+.rank {
+	font-size: 26rpx;
+	font-weight: 800;
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.tm {
+	font-size: 30rpx;
+	font-weight: 900;
+	color: rgba(255, 255, 255, 0.94);
+}
+
+.tmOver {
+	color: #ff8b82;
+}
+
+.empty {
+	padding: 24rpx 8rpx;
+	font-size: 26rpx;
+	color: rgba(255, 255, 255, 0.62);
+}
+
+.controls {
+	margin-top: 18rpx;
+	display: flex;
+	gap: 18rpx;
+}
+
+.primary {
+	flex: 1;
+	height: 96rpx;
+	border-radius: 999rpx;
+	background: #a6ff00;
+	color: #071222;
+	font-weight: 900;
+	letter-spacing: 4rpx;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.btn {
+	flex: 1;
+	height: 96rpx;
+	border-radius: 999rpx;
+	background: rgba(255, 255, 255, 0.08);
+	border: 2rpx solid rgba(255, 255, 255, 0.14);
+	color: rgba(255, 255, 255, 0.92);
+	font-weight: 800;
+	letter-spacing: 4rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+button::after {
+	border: none;
+}

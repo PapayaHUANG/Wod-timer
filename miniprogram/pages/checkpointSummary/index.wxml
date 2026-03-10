@@ -1,0 +1,40 @@
+<view class="wrap">
+	<view class="hero">
+		<view class="heroTop">
+			<text class="t-title badge">CHECKPOINT REPORT</text>
+		</view>
+
+		<view class="minirow">
+			<view class="mini">
+				<text class="t-hint">CAP</text>
+				<text class="t-num miniNum">{{capText}}</text>
+			</view>
+			<view class="mini">
+				<text class="t-hint">MARKS</text>
+				<text class="t-num miniNum">{{markCount}}</text>
+			</view>
+			<view class="mini">
+				<text class="t-hint">ON TIME</text>
+				<text class="t-num miniNum">{{onTimeCount}}</text>
+			</view>
+		</view>
+		<text class="note">OVERTIME MARKS: {{overtimeCount}}</text>
+	</view>
+
+	<view class="list">
+		<view class="listHead">
+			<text class="h">RANK</text>
+			<text class="h">TIME</text>
+		</view>
+		<view wx:if="{{records.length === 0}}" class="empty">No checkpoint marks were recorded.</view>
+		<view wx:for="{{records}}" wx:key="rank" class="row">
+			<text class="rank">#{{item.rank}}</text>
+			<text class="tm {{item.overtime ? 'tmOver' : ''}}">{{item.timeText}}</text>
+		</view>
+	</view>
+
+	<view class="controls">
+		<button class="primary" bindtap="repeat">REPEAT</button>
+		<button class="btn" bindtap="backHome">HOME</button>
+	</view>
+</view>

@@ -1,0 +1,63 @@
+<view class="wrap">
+	<view class="topbar">
+		<text class="t-title">WOD TIMER</text>
+		<text class="t-sub">Checkpoint setup</text>
+	</view>
+
+	<view class="card tile tile-close" bindtap="openPicker">
+		<view class="tileTop">
+			<text class="t-label">CAP TIME</text>
+			<text class="t-hint">Tap to edit</text>
+		</view>
+		<text class="t-time">{{closeText}}</text>
+		<text wx:if="{{errors.closeTime}}" class="err">{{errors.closeTime}}</text>
+	</view>
+
+	<view class="footer">
+		<button class="primary" bindtap="startCheckpointTimer">START</button>
+	</view>
+</view>
+
+<view
+ wx:if="{{pickerVisible}}"
+ class="mask"
+ bindtap="closePicker"
+ catchtouchmove="true"
+/>
+
+<view wx:if="{{pickerVisible}}" class="sheet" catchtouchmove="true">
+	<view class="sheetHeader">
+		<text class="sheetBtn left" bindtap="closePicker">Cancel</text>
+		<view class="sheetMeta">
+			<text class="sheetTitle">CAP TIME</text>
+			<text class="sheetValue">{{pickerPreviewText}}</text>
+		</view>
+		<text class="sheetBtn ok right" bindtap="confirmPicker">OK</text>
+	</view>
+
+	<view class="pickerNativeWrap">
+		<view class="pickerWheel">
+			<view class="pickerColon">:</view>
+			<picker-view
+			 class="pickerNative"
+			 value="{{pickerValue}}"
+			 bindchange="onPickerChange"
+			 indicator-style="height: 92rpx; background: rgba(120, 190, 255, 0.10); border-top: 1rpx solid rgba(120, 190, 255, 0.50); border-bottom: 1rpx solid rgba(120, 190, 255, 0.50);"
+			 mask-style="background: transparent;"
+			 immediate-change="{{true}}"
+			 skip-hidden-item-layout="{{true}}"
+			>
+				<picker-view-column>
+					<view wx:for="{{minutes}}" wx:key="value" class="pvNativeItem">{{item.label}}</view>
+				</picker-view-column>
+				<picker-view-column>
+					<view wx:for="{{seconds}}" wx:key="value" class="pvNativeItem">{{item.label}}</view>
+				</picker-view-column>
+			</picker-view>
+		</view>
+		<view class="pickerUnits">
+			<text class="unit">MIN</text>
+			<text class="unit">SEC</text>
+		</view>
+	</view>
+</view>

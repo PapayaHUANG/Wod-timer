@@ -1,0 +1,16 @@
+<view class="wrap">
+	<view class="topbar">
+		<text class="t-title">WOD TIMER</text>
+		<text class="t-sub">Choose mode</text>
+	</view>
+
+	<view class="card option interval" bindtap="goInterval">
+		<text class="modeTitle">⏰ INTERVAL TIMER</text>
+		<text class="hint">Tap to continue</text>
+	</view>
+
+	<view class="card option checkpoint" bindtap="goCheckpoint">
+		<text class="modeTitle">🏁 CHECKPOINT TIMER</text>
+		<text class="hint">Tap to continue</text>
+	</view>
+</view>

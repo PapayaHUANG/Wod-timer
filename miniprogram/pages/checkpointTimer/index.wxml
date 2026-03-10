@@ -1,0 +1,47 @@
+<view class="page">
+	<view class="header">
+		<text class="phase">CHECKPOINT TIMER</text>
+		<view class="roundBadge">
+			<text class="roundLabel">CAP TIME</text>
+			<text class="roundValue">{{closeText}}</text>
+		</view>
+	</view>
+
+	<view class="center">
+		<view class="timeCard">
+			<text class="elapsed {{overtime ? 'elapsed-overtime' : ''}}">{{elapsedText}}</text>
+			<text class="state {{overtime ? 'state-overtime' : ''}}">
+				{{inCountdown ? 'GET READY' : (paused ? 'PAUSED' : (overtime ? 'OVERTIME' : 'RUNNING'))}}
+			</text>
+		</view>
+	</view>
+
+	<view class="actions">
+		<button class="btn ghost" bindtap="pauseOrResume">{{paused ? 'RESUME' : 'PAUSE'}}</button>
+		<button class="btn mark" bindtap="markCheckpoint">MARK</button>
+	</view>
+	<view class="actions">
+		<button class="btn ghost" bindtap="stop">STOP WORKOUT</button>
+	</view>
+
+	<view class="markPanel">
+		<view class="markTop">
+			<text class="t-label">CHECKPOINTS</text>
+			<text class="t-hint">{{markCount}} total</text>
+		</view>
+		<view wx:if="{{marks.length === 0}}" class="empty">No checkpoints yet</view>
+		<scroll-view wx:else class="markScroll" scroll-y="{{true}}">
+			<view wx:for="{{marks}}" wx:key="label" class="markRow">
+				<text class="markIdx">{{item.label}}</text>
+				<text class="markTime {{item.overtime ? 'markTime-overtime' : ''}}">{{item.timeText}}</text>
+			</view>
+		</scroll-view>
+	</view>
+
+	<view wx:if="{{countdownVisible}}" class="countdownMask">
+		<view class="countdownCard">
+			<text class="countdownTitle">GET READY</text>
+			<view class="countdownNum">{{countdownNum}}</view>
+		</view>
+	</view>
+</view>
